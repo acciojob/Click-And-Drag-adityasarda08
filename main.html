@@ -35,47 +35,29 @@
   </div>
 
 <script>
-const cubes = document.querySelectorAll('.item');
+const slider = document.querySelector('.items');
 
-let activeCube = null;
-let startX = 0;
-let startY = 0;
-let currentX = 0;
-let currentY = 0;
+let isDown = false;
+let startX;
+let scrollLeft;
 
-cubes.forEach(cube => {
-  cube.dataset.x = 0;
-  cube.dataset.y = 0;
-
-  cube.addEventListener('mousedown', e => {
-    e.preventDefault();
-    activeCube = cube;
-    startX = e.clientX;
-    startY = e.clientY;
-    currentX = parseFloat(cube.dataset.x);
-    currentY = parseFloat(cube.dataset.y);
-  });
+slider.addEventListener('mousedown', (e) => {
+  isDown = true;
+  startX = e.pageX;
+  scrollLeft = slider.scrollLeft;
 });
 
-document.addEventListener('mousemove', e => {
-  if (!activeCube) return;
-
-  const dx = e.clientX - startX;
-  const dy = e.clientY - startY;
-
-  const x = currentX + dx;
-  const y = currentY + dy;
-
-  activeCube.dataset.x = x;
-  activeCube.dataset.y = y;
-
-  activeCube.style.transform =
-    `translate(${x}px, ${y}px) scaleX(1.31) rotateY(${activeCube.matches(':nth-child(even)') ? 40 : -40}deg)`;
+document.addEventListener('mousemove', (e) => {
+  if (!isDown) return;
+  const x = e.pageX;
+  const walk = startX - x; // distance dragged
+  slider.scrollLeft = scrollLeft + walk;
 });
 
 document.addEventListener('mouseup', () => {
-  activeCube = null;
+  isDown = false;
 });
+
 </script>
 
   </body>
