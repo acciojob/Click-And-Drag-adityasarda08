@@ -47,14 +47,19 @@ slider.addEventListener('mousedown', (e) => {
   scrollLeft = slider.scrollLeft;
 });
 
-document.addEventListener('mousemove', (e) => {
+slider.addEventListener('mousemove', (e) => {
   if (!isDown) return;
+
   const x = e.pageX;
-  const walk = startX - x; // distance dragged
+  const walk = startX - x;
   slider.scrollLeft = scrollLeft + walk;
 });
 
-document.addEventListener('mouseup', () => {
+slider.addEventListener('mouseup', () => {
+  isDown = false;
+});
+
+slider.addEventListener('mouseleave', () => {
   isDown = false;
 });
 
