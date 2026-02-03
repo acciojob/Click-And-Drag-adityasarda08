@@ -34,38 +34,51 @@
       <div class="item item25">25</div>
     </div>
 
-<script>
-  const slider = document.querySelector(".items");
+ <script>
+      const cubes = document.querySelectorAll(".item");
 
-  let isDown = false;
-  let startX;
-  let scrollLeft;
+      let activeCube = null;
+      let startX = 0;
+      let startY = 0;
+      let currentX = 0;
+      let currentY = 0;
 
-  slider.addEventListener("mousedown", (e) => {
-    isDown = true;
-    slider.classList.add("active");
-    startX = e.pageX - slider.offsetLeft;
-    scrollLeft = slider.scrollLeft;
-  });
+      cubes.forEach((cube) => {
+        cube.dataset.x = 0;
+        cube.dataset.y = 0;
 
-  slider.addEventListener("mouseleave", () => {
-    isDown = false;
-    slider.classList.remove("active");
-  });
+        cube.addEventListener("mousedown", (e) => {
+          e.preventDefault();
+          activeCube = cube;
+          startX = e.clientX;
+          startY = e.clientY;
+          currentX = parseFloat(cube.dataset.x);
+          currentY = parseFloat(cube.dataset.y);
+        });
+      });
 
-  slider.addEventListener("mouseup", () => {
-    isDown = false;
-    slider.classList.remove("active");
-  });
+     document.addEventListener("mousemove", (e) => {
+    if (!activeCube) return;
 
-  slider.addEventListener("mousemove", (e) => {
-    if (!isDown) return;
-    e.preventDefault();
-    const x = e.pageX - slider.offsetLeft;
-    const walk = (x - startX) * 2; // scroll speed
-    slider.scrollLeft = scrollLeft - walk;
-  });
-</script>
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
 
+    const x = currentX + dx;
+    const y = currentY + dy;
+
+    activeCube.dataset.x = x;
+    activeCube.dataset.y = y;
+
+    activeCube.style.transform = `translate(${x}px, ${y}px) scaleX(1.31) rotateY(${activeCube.matches(":nth-child(even)") ? 40 : -40}deg)`;
+
+    // Update the scroll position of the items container
+    const itemsContainer = document.querySelector('.items');
+    itemsContainer.scrollLeft -= dx; // Adjust scroll based on drag
+});
+
+      document.addEventListener("mouseup", () => {
+        activeCube = null;
+      });
+    </script>
   </body>
 </html>
