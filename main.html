@@ -79,6 +79,10 @@
       document.addEventListener("mouseup", () => {
         activeCube = null;
       });
+
+	 cy.get('.items', { timeout: 10000 }).should($items => {
+    expect($items[0].scrollLeft).to.be.greaterThan(0);
+});
     </script>
   </body>
 </html>
